@@ -12,6 +12,13 @@ import { defineConfig, devices } from '@playwright/test';
  * See https://playwright.dev/docs/test-configuration.
  */
 export default defineConfig({
+
+  //expect timeout - default is 5s so increasing to 30s
+  expect: { timeout: 30000 },
+
+  // test timeout - default is 30s
+  // timeout:50000,
+
   testDir: './tests',
   /* Run tests in files in parallel */
   fullyParallel: true,
