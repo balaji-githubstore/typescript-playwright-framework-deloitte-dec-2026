@@ -19,6 +19,12 @@
             "password": "saul123",
             "languageLabel": "English (Indian)",
             "expectedValue": "Invalid username or password"
+        },
+        {
+            "username": "kim",
+            "password": "saul123",
+            "languageLabel": "English (Indian)",
+            "expectedValue": "Invalid username or password"
         }
     ]
 }
