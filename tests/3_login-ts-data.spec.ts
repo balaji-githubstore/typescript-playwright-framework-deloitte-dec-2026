@@ -1,5 +1,6 @@
+// data driven using typescript file 
 import { test, expect } from "@playwright/test";
-import { validLoginData, invalidLoginData } from "./../utils/data-source.js";
+import { validLoginData, invalidLoginData } from "../utils/data-source.js";
 
 
 test.describe("tests all login details", () => {
