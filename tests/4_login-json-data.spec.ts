@@ -1,4 +1,4 @@
-// data driven using json file 
+// data driven using json file.
 import { test, expect } from "@playwright/test";
 import { JsonUtils } from "../utils/json-utils.js";
 import { LoginPage } from "../pages/login-page.js";
@@ -17,7 +17,7 @@ test.describe("tests all login details", () => {
             await loginPage.enterPassword(password);
             await loginPage.selectLanguageByLabel(languageLabel);
             await loginPage.clickOnLogin();
-            
+
             const calendarPage = new CalendarPage(page);
             await calendarPage.verifyCalendarHeader(expectedValue);
         });
