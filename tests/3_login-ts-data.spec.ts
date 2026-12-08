@@ -1,7 +1,7 @@
 // data driven using typescript file 
 import { test, expect } from "@playwright/test";
 import { validLoginData, invalidLoginData } from "../utils/data-source.js";
-
+import { LoginPage } from "./../pages/login-page.js"
 
 test.describe("tests all login details", () => {
 
@@ -9,8 +9,11 @@ test.describe("tests all login details", () => {
         test(`verify valid login for ${username}`, async ({ page }) => {
 
             await page.goto("https://demo.openemr.io/b/openemr/");
-            await page.locator("xpath=//input[@id='authUser']").fill(username);
-            await page.locator("xpath=//input[@id='clearPass']").fill(password);
+
+            const loginPage=new LoginPage(page);
+            await loginPage.enterUsername(username);
+            await loginPage.enterPassword(password);
+
             await page.locator("xpath=//select[@name='languageChoice']").selectOption({ label: languageLabel })
             await page.locator("xpath=//button[text()='Login']").click();
 
@@ -23,8 +26,10 @@ test.describe("tests all login details", () => {
         test(`verify invalid login for ${username}`, async ({ page }) => {
 
             await page.goto("https://demo.openemr.io/b/openemr/");
-            await page.locator("xpath=//input[@id='authUser']").fill(username);
-            await page.locator("xpath=//input[@id='clearPass']").fill(password);
+            
+            const loginPage=new LoginPage(page);
+            await loginPage.enterUsername(username);
+            await loginPage.enterPassword(password);
             await page.locator("xpath=//select[@name='languageChoice']").selectOption({ label: languageLabel })
             await page.locator("xpath=//button[text()='Login']").click();
 
