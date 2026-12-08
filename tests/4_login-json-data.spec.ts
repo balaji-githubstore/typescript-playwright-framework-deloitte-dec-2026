@@ -17,7 +17,7 @@ test.describe("tests all login details", () => {
             await loginPage.enterPassword(password);
             await loginPage.selectLanguageByLabel(languageLabel);
             await loginPage.clickOnLogin();
-
+            
             const calendarPage = new CalendarPage(page);
             await calendarPage.verifyCalendarHeader(expectedValue);
         });

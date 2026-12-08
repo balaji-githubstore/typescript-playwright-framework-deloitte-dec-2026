@@ -11,7 +11,7 @@ test.describe("tests all login details", () => {
         await page.locator("xpath=//input[@id='clearPass']").fill("physician");
         await page.locator("xpath=//select[@name='languageChoice']").selectOption({label:"English (Indian)"})
         await page.locator("xpath=//button[text()='Login']").click();
-
+        
         // assert the calendar header 
         await expect(page.locator("xpath=//span[text()='Calendar']")).toHaveText("Calendar");
     });
