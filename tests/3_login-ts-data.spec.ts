@@ -2,6 +2,7 @@
 import { test, expect } from "@playwright/test";
 import { validLoginData, invalidLoginData } from "../utils/data-source.js";
 import { LoginPage } from "./../pages/login-page.js"
+import { CalendarPage } from "../pages/calendar-page.js";
 
 test.describe("tests all login details", () => {
 
@@ -10,15 +11,14 @@ test.describe("tests all login details", () => {
 
             await page.goto("https://demo.openemr.io/b/openemr/");
 
-            const loginPage=new LoginPage(page);
+            const loginPage = new LoginPage(page);
             await loginPage.enterUsername(username);
             await loginPage.enterPassword(password);
+            await loginPage.selectLanguageByLabel(languageLabel);
+            await loginPage.clickOnLogin();
 
-            await page.locator("xpath=//select[@name='languageChoice']").selectOption({ label: languageLabel })
-            await page.locator("xpath=//button[text()='Login']").click();
-
-            // assert the calendar header 
-            await expect(page.locator("xpath=//span[text()='Calendar']")).toHaveText(expectedValue);
+            const calendarPage = new CalendarPage(page);
+            calendarPage.verifyCalendarHeader(expectedValue);
         });
     };
 
@@ -26,15 +26,13 @@ test.describe("tests all login details", () => {
         test(`verify invalid login for ${username}`, async ({ page }) => {
 
             await page.goto("https://demo.openemr.io/b/openemr/");
-            
-            const loginPage=new LoginPage(page);
+
+            const loginPage = new LoginPage(page);
             await loginPage.enterUsername(username);
             await loginPage.enterPassword(password);
-            await page.locator("xpath=//select[@name='languageChoice']").selectOption({ label: languageLabel })
-            await page.locator("xpath=//button[text()='Login']").click();
-
-            // assert the error - Invalid username or password
-            await expect(page.locator("xpath=//p[contains(text(),'Invalid')]")).toHaveText(expectedValue);
+            await loginPage.selectLanguageByLabel(languageLabel);
+            await loginPage.clickOnLogin();
+            await loginPage.verifyInvalidLoginError(expectedValue);
         });
     };
 });
