@@ -5,7 +5,7 @@ const USERNAME_LOCATOR = "xpath=//input[@name='authUser']";
 const PASSWORD_LOCATOR = "xpath=//input[@id='clearPass']";
 const LANGUAGE_LOCATOR = "xpath=//select[@name='languageChoice']";
 const LOGIN_LOCATOR = "xpath=//button[text()='Login']";
-const ERROR_LOCATOR = "xpath=//span[text()='Calendar']";
+const ERROR_LOCATOR = "xpath=//p[contains(text(),'Invalid')]";
 
 export class LoginPage {
 

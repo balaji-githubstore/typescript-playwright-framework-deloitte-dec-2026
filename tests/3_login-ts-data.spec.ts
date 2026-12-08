@@ -18,7 +18,7 @@ test.describe("tests all login details", () => {
             await loginPage.clickOnLogin();
 
             const calendarPage = new CalendarPage(page);
-            calendarPage.verifyCalendarHeader(expectedValue);
+            await calendarPage.verifyCalendarHeader(expectedValue);
         });
     };
 

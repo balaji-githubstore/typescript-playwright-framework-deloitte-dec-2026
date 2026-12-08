@@ -10,6 +10,7 @@ test.describe("tests all login details", () => {
     const validLoginData = JsonUtils.getJsonValue("validLoginData");
     for (const { username, password, languageLabel, expectedValue } of validLoginData) {
         test(`verify valid login for ${username}`, async ({ page }) => {
+            await page.goto("https://demo.openemr.io/b/openemr/");
 
             const loginPage = new LoginPage(page);
             await loginPage.enterUsername(username);
@@ -18,7 +19,7 @@ test.describe("tests all login details", () => {
             await loginPage.clickOnLogin();
 
             const calendarPage = new CalendarPage(page);
-            calendarPage.verifyCalendarHeader(expectedValue);
+            await calendarPage.verifyCalendarHeader(expectedValue);
         });
     };
 
@@ -27,6 +28,7 @@ test.describe("tests all login details", () => {
         test(`verify invalid login for ${username}`, async ({ page }) => {
 
             await page.goto("https://demo.openemr.io/b/openemr/");
+
             const loginPage = new LoginPage(page);
             await loginPage.enterUsername(username);
             await loginPage.enterPassword(password);
