@@ -5,7 +5,7 @@ import { LoginPage } from "../pages/login-page.js";
 import { CalendarPage } from "../pages/calendar-page.js";
 
 
-test.describe("tests all login details", () => {
+test.describe("tests all login details using json", () => {
 
     const validLoginData = JsonUtils.getJsonValue("validLoginData");
     for (const { username, password, languageLabel, expectedValue } of validLoginData) {

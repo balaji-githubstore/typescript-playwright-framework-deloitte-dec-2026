@@ -4,7 +4,7 @@ import { validLoginData, invalidLoginData } from "../utils/data-source.js";
 import { LoginPage } from "./../pages/login-page.js"
 import { CalendarPage } from "../pages/calendar-page.js";
 
-test.describe("tests all login details", () => {
+test.describe("tests all login details using ts", () => {
 
     for (const { username, password, languageLabel, expectedValue } of validLoginData) {
         test(`verify valid login for ${username}`, async ({ page }) => {

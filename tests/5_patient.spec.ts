@@ -29,7 +29,5 @@ test.describe("tests all login details", () => {
 // 13. . Handle alert
 // 14. Close the Happy Birthday popup
 // 15. Get the added patient name (firstname lastname) and assert it
-
-
     })
 });
