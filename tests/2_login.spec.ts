@@ -15,7 +15,6 @@ test.describe("tests all login details", () => {
         // assert the calendar header 
         await expect(page.locator("xpath=//span[text()='Calendar']")).toHaveText("Calendar");
     });
-    
 
     test("verify invalid login", async ({ page }) => { 
 

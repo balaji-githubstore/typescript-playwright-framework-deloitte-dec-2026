@@ -1,7 +1,7 @@
 import { expect, type Page } from "@playwright/test";
 
 export class PlaywrightWrapper {
-    private page: Page;
+    protected page: Page;
 
     constructor(page: Page) {
         this.page = page;
@@ -23,7 +23,7 @@ export class PlaywrightWrapper {
         await expect(this.page.locator(locator)).toHaveText(expectedText);
     }
 
-    public async assertAttributeValue(locator: string, expectedAttributeValue: string): Promise<void> {
+    public async assertPlaceholderAttributeValue(locator: string, expectedAttributeValue: string): Promise<void> {
         await expect(this.page.locator(locator))
             .toHaveAttribute("placeholder", expectedAttributeValue);
     }
