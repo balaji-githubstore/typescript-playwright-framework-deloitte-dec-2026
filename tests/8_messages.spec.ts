@@ -16,6 +16,8 @@ test.describe("tests all login details", () => {
         await loginPage.selectLanguageByLabel("English (Indian)");
         await loginPage.clickOnLogin();
 
+        expect(page).toHaveURL(/OpenEMR/);
+
 
     })
 });
