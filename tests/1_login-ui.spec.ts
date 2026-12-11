@@ -2,13 +2,15 @@ import { test, expect } from "@playwright/test";
 
 test.describe("tests all login UI scenario", () => {
 
-    test("verify title", async ({ page }) => {
+    // run only @smoke --> npx playwright test --grep "@smoke" 
+    
+    test("verify title", { tag: "@smoke" }, async ({ page }) => {
         await page.goto("");
         //expected title - OpenEMR Login
         await expect(page).toHaveTitle("OpenEMR Login1");
     });
 
-    test("verify header", async ({ page }) => {
+    test("verify header",{tag: "@smoke"}, async ({ page }) => {
 
         await page.goto("");
 
@@ -28,7 +30,7 @@ test.describe("tests all login UI scenario", () => {
         await expect(page.locator("xpath=//input[@id='clearPass']"))
             .toHaveAttribute("placeholder", "Password");
 
-       
+
     });
 
 });

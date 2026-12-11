@@ -11,6 +11,8 @@ import { defineConfig, devices } from '@playwright/test';
 /**
  * See https://playwright.dev/docs/test-configuration.
  */
+
+// console.log(process.env.baseURL)
 export default defineConfig({
 
   //expect timeout - default is 5s so increasing to 30s
