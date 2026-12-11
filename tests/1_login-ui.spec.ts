@@ -7,7 +7,7 @@ test.describe("tests all login UI scenario", () => {
     test("verify title", { tag: "@smoke" }, async ({ page }) => {
         await page.goto("");
         //expected title - OpenEMR Login
-        await expect(page).toHaveTitle("OpenEMR Login1");
+        await expect(page).toHaveTitle("OpenEMR Login");
     });
 
     test("verify header",{tag: "@smoke"}, async ({ page }) => {
